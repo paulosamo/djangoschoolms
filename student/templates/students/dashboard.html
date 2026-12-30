@@ -1,17 +1,33 @@
+{% extends "students/base.html" %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Student Dashboard</title>
-</head>
-<body>
+{% block title %}Dashboard · Django School MS{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subtitle %}
+    {% if profile %}{{ profile.full_name }} · {{ profile.class_name }}{% else %}Signed in as {{ user.username }}{% endif %}
+{% endblock %}
 
-    <h1>Student Dashboard</h1>
-
-    <p>Congratulations! Your dashboard is working.</p>
-
-    <a href="{% url 'index' %}">Back to Home</a>
-
-</body>
-</html>
+{% block content %}
+{% if not profile %}
+    <p class="notice">No student profile is linked to this account. Ask an administrator to attach one, or sign in with the demo student account.</p>
+{% else %}
+    <div class="cards">
+        <div class="card">Admission number<strong>{{ profile.admission_number }}</strong></div>
+        <div class="card">Registered subjects<strong>{{ subject_count }}</strong></div>
+        <div class="card">Published results<strong>{{ result_count }}</strong></div>
+        <div class="card">Fee status
+            <strong>
+                {% if profile.fee_account %}{{ profile.fee_account.status }}{% else %}Not set{% endif %}
+            </strong>
+        </div>
+    </div>
+    <section class="panel">
+        <h2>Latest announcements</h2>
+        {% for item in announcements %}
+            <p><strong>{{ item.title }}</strong><br><span class="muted">{{ item.body }}</span></p>
+        {% empty %}
+            <p class="muted">No announcements yet.</p>
+        {% endfor %}
+        <p><a href="{% url 'announcements' %}">View all announcements</a></p>
+    </section>
+{% endif %}
+{% endblock %}

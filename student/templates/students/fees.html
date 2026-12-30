@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+
+{% block title %}Fees · Django School MS{% endblock %}
+{% block heading %}Fee payment status{% endblock %}
+{% block subtitle %}Current billing summary{% endblock %}
+
+{% block content %}
+{% if fee_account %}
+<div class="cards">
+    <div class="card">Total billed<strong>KES {{ fee_account.total_billed }}</strong></div>
+    <div class="card">Amount paid<strong>KES {{ fee_account.amount_paid }}</strong></div>
+    <div class="card">Balance<strong>KES {{ fee_account.balance }}</strong></div>
+    <div class="card">Status
+        <strong>
+            <span class="badge {% if fee_account.status == 'Cleared' %}ok{% else %}warn{% endif %}">{{ fee_account.status }}</span>
+        </strong>
+    </div>
+</div>
+<section class="panel">
+    <p>Last payment date: {{ fee_account.last_payment_date|date:"d M Y"|default:"No payment recorded" }}</p>
+    <p class="muted">Fee records are maintained by the school administration.</p>
+</section>
+{% else %}
+    <p class="notice">No fee account is linked to this student.</p>
+{% endif %}
+{% endblock %}

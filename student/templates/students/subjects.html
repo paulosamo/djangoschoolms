@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+
+{% block title %}Subjects · Django School MS{% endblock %}
+{% block heading %}Registered subjects{% endblock %}
+{% block subtitle %}{% if profile %}{{ profile.class_name }}{% endif %}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <table>
+        <thead>
+            <tr><th>Code</th><th>Subject</th><th>Teacher</th></tr>
+        </thead>
+        <tbody>
+        {% for enrollment in enrollments %}
+            <tr>
+                <td>{{ enrollment.subject.code }}</td>
+                <td>{{ enrollment.subject.name }}</td>
+                <td>{{ enrollment.subject.teacher }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3" class="muted">No subjects registered.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

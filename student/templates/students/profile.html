@@ -1,0 +1,23 @@
+{% extends "students/base.html" %}
+
+{% block title %}Profile · Django School MS{% endblock %}
+{% block heading %}Student profile{% endblock %}
+{% block subtitle %}Personal and admission details{% endblock %}
+
+{% block content %}
+{% if profile %}
+<section class="panel">
+    <table>
+        <tr><th>Full name</th><td>{{ profile.full_name }}</td></tr>
+        <tr><th>Admission number</th><td>{{ profile.admission_number }}</td></tr>
+        <tr><th>Class</th><td>{{ profile.class_name }}</td></tr>
+        <tr><th>Email</th><td>{{ profile.email }}</td></tr>
+        <tr><th>Phone</th><td>{{ profile.phone|default:"—" }}</td></tr>
+        <tr><th>Guardian</th><td>{{ profile.guardian_name|default:"—" }}</td></tr>
+        <tr><th>Date of birth</th><td>{{ profile.date_of_birth|date:"d M Y"|default:"—" }}</td></tr>
+    </table>
+</section>
+{% else %}
+    <p class="notice">No student profile is linked to this account.</p>
+{% endif %}
+{% endblock %}

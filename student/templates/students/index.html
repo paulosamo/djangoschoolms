@@ -1,13 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h2>Welcome to the Student Portal</h2>
-    <p>This is a simple student portal.</p>
-    
-</body>
-</html>
+{% extends "students/base.html" %}
+
+{% block title %}Student Portal · Django School MS{% endblock %}
+
+{% block public %}
+<section class="hero">
+    <p class="muted">Django School Management System</p>
+    <h1>Welcome to the Student Portal</h1>
+    <p>Sign in to view your profile, timetable, registered subjects, examination results, fee status, and school announcements.</p>
+    <div class="actions">
+        {% if user.is_authenticated %}
+            <a class="button" href="{% url 'dashboard' %}">Open dashboard</a>
+        {% else %}
+            <a class="button" href="{% url 'login' %}">Student sign in</a>
+        {% endif %}
+        <a class="button secondary" href="{% url 'admin:index' %}">Administrator login</a>
+    </div>
+</section>
+{% endblock %}

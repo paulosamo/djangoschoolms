@@ -1,0 +1,17 @@
+{% extends "students/base.html" %}
+
+{% block title %}Announcements · Django School MS{% endblock %}
+{% block heading %}Announcements{% endblock %}
+{% block subtitle %}Notices from the school administration{% endblock %}
+
+{% block content %}
+{% for item in announcements %}
+    <section class="panel day-block">
+        <h2>{{ item.title }}</h2>
+        <p class="muted">{{ item.published_at|date:"d M Y, H:i" }} · {{ item.audience }}</p>
+        <p>{{ item.body }}</p>
+    </section>
+{% empty %}
+    <p class="notice">No announcements have been published.</p>
+{% endfor %}
+{% endblock %}
