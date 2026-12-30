@@ -1,0 +1,27 @@
+{% extends "students/base.html" %}
+
+{% block title %}Results · Django School MS{% endblock %}
+{% block heading %}Examination results{% endblock %}
+{% block subtitle %}Published scores for the current term{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <table>
+        <thead>
+            <tr><th>Term</th><th>Subject</th><th>Score</th><th>Grade</th></tr>
+        </thead>
+        <tbody>
+        {% for result in exam_results %}
+            <tr>
+                <td>{{ result.term }}</td>
+                <td>{{ result.subject.name }}</td>
+                <td>{{ result.score }}</td>
+                <td><span class="badge">{{ result.grade }}</span></td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4" class="muted">No results published yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

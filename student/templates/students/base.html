@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django School MS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'student/css/style.css' %}">
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                Django School MS
+                <span>Student portal</span>
+            </div>
+            <nav class="nav">
+                <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+                <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Profile</a>
+                <a href="{% url 'timetable' %}" class="{% if request.resolver_match.url_name == 'timetable' %}active{% endif %}">Timetable</a>
+                <a href="{% url 'subjects' %}" class="{% if request.resolver_match.url_name == 'subjects' %}active{% endif %}">Subjects</a>
+                <a href="{% url 'results' %}" class="{% if request.resolver_match.url_name == 'results' %}active{% endif %}">Results</a>
+                <a href="{% url 'fees' %}" class="{% if request.resolver_match.url_name == 'fees' %}active{% endif %}">Fees</a>
+                <a href="{% url 'announcements' %}" class="{% if request.resolver_match.url_name == 'announcements' %}active{% endif %}">Announcements</a>
+                {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}">Admin</a>
+                {% endif %}
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h1>{% block heading %}{% endblock %}</h1>
+                    <div class="muted">{% block subtitle %}{% endblock %}</div>
+                </div>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Sign out</button>
+                </form>
+            </div>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+        {% block public %}{% endblock %}
+    {% endif %}
+</body>
+</html>
