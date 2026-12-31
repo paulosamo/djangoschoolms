@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Django%20School%20MS-Student%20portal-6d28d9?style=for-the-badge" alt="Django School MS student portal">
+  <img src="https://img.shields.io/badge/Django%20School%20MS-Mwangaza%20Academy-6d28d9?style=for-the-badge" alt="Django School MS Mwangaza Academy">
   <img src="https://img.shields.io/badge/Stack-Python%20%C2%B7%20Django%20%C2%B7%20SQLite-7c5cff?style=for-the-badge" alt="Python, Django, and SQLite">
   <img src="https://img.shields.io/badge/UI-HTML%20%C2%B7%20CSS-00e5ff?style=for-the-badge" alt="HTML and CSS">
   <img src="https://img.shields.io/badge/By-Paul%20Osamo-ff2d95?style=for-the-badge" alt="By Paul Osamo">
@@ -18,13 +18,13 @@
 </p>
 
 <p align="center">
-  School Management System is a Django student portal for a local school desk.<br>
-  Students sign in to view their profile, class timetable, registered subjects,<br>
-  examination results, fee status, and school announcements.
+  School Management System is a Django portal for Mwangaza Academy.<br>
+  Administrators, teachers, students, and parents sign in to manage classes,<br>
+  timetables, results, fees, attendance, and school announcements.
 </p>
 
 <p align="center">
-  <em>Administrators manage those records in Django admin. Demo names, scores, and fee figures are sample data.</em>
+  <em>Demo names, scores, and fee figures are sample data for trying every role.</em>
 </p>
 
 <p align="center">
@@ -35,11 +35,11 @@
 
 Captured from a local run after `python manage.py seed_demo`.
 
-| Portal home | Student sign in |
+| Portal home | Sign in |
 | --- | --- |
-| ![Student portal home in a browser frame](docs/screenshots/portal-home-frame.png) | ![Student sign in in a browser frame](docs/screenshots/student-login-frame.png) |
+| ![Mwangaza Academy home in a browser frame](docs/screenshots/portal-home-frame.png) | ![Portal sign in with demo accounts in a browser frame](docs/screenshots/student-login-frame.png) |
 
-| Dashboard | Profile |
+| Student dashboard | Profile |
 | --- | --- |
 | ![Student dashboard in a browser frame](docs/screenshots/dashboard-frame.png) | ![Student profile in a browser frame](docs/screenshots/profile-frame.png) |
 
@@ -47,43 +47,59 @@ Captured from a local run after `python manage.py seed_demo`.
 | --- | --- |
 | ![Class timetable in a browser frame](docs/screenshots/timetable-frame.png) | ![Registered subjects in a browser frame](docs/screenshots/subjects-frame.png) |
 
-| Examination results | Fee payment status |
+| Examination results | Fee statement |
 | --- | --- |
-| ![Examination results in a browser frame](docs/screenshots/results-frame.png) | ![Fee payment status in a browser frame](docs/screenshots/fees-frame.png) |
+| ![Examination results in a browser frame](docs/screenshots/results-frame.png) | ![Fee statement in a browser frame](docs/screenshots/fees-frame.png) |
 
-| Announcements | Administration |
+| Attendance | Announcements |
 | --- | --- |
-| ![School announcements in a browser frame](docs/screenshots/announcements-frame.png) | ![Django administration in a browser frame](docs/screenshots/admin-frame.png) |
+| ![Student attendance in a browser frame](docs/screenshots/attendance-frame.png) | ![School announcements in a browser frame](docs/screenshots/announcements-frame.png) |
+
+| Teacher results | Parent dashboard |
+| --- | --- |
+| ![Teacher results entry in a browser frame](docs/screenshots/teacher-results-frame.png) | ![Parent dashboard in a browser frame](docs/screenshots/parent-dashboard-frame.png) |
+
+| Staff dashboard | Administration |
+| --- | --- |
+| ![Staff dashboard in a browser frame](docs/screenshots/staff-dashboard-frame.png) | ![Django administration in a browser frame](docs/screenshots/admin-frame.png) |
 
 ## Features
 
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <strong>🛡️ Administrator</strong><br>
-      Django admin for users, student profiles, subjects, enrolments, timetable slots, examination results, fee accounts, and announcements.
+      Staff dashboard and Django admin for classes, streams, students, teachers, parents, subjects, timetable, exams, fees, attendance, and announcements.
     </td>
-    <td align="center" width="33%">
-      <strong>🎓 Student</strong><br>
-      Signed-in portal for the dashboard, profile, timetable, subjects, results, fees, and announcements linked to that student’s own record.
-    </td>
-    <td align="center" width="33%">
+    <td align="center" width="25%">
       <strong>📚 Teacher</strong><br>
-      Subject and timetable rows already store a teacher name. A dedicated teacher sign-in is on the roadmap.
+      Sign in to see assigned classes, enter examination results, and record daily attendance for those classes.
+    </td>
+    <td align="center" width="25%">
+      <strong>🎓 Student</strong><br>
+      Own dashboard, profile, subjects, timetable, results, printable report card, fees, attendance, and announcements.
+    </td>
+    <td align="center" width="25%">
+      <strong>👪 Parent</strong><br>
+      Follow each linked child's overview, results, fees, attendance, and timetable.
     </td>
   </tr>
   <tr>
     <td align="center">
       <strong>📋 Dashboard</strong><br>
-      Admission number, subject count, published results, fee status, and the latest notices.
+      Today's timetable, latest results, fee balance, attendance, and the newest notices for the signed-in student.
     </td>
     <td align="center">
       <strong>🗓️ Class timetable</strong><br>
-      Weekday slots with time, subject, teacher, and room for the student’s class.
+      Weekday slots with time, subject, teacher, and room for the student's stream.
     </td>
     <td align="center">
-      <strong>💳 Fee status</strong><br>
-      Total billed, amount paid, balance, status, and last payment date. Records are maintained by administration.
+      <strong>💳 Fees</strong><br>
+      Term invoices, M-Pesa and bank payments, and the outstanding balance. Administration records the payments.
+    </td>
+    <td align="center">
+      <strong>📝 Results</strong><br>
+      Term filters, KCSE-style grades, averages, and a printable report card.
     </td>
   </tr>
 </table>
@@ -94,7 +110,7 @@ Captured from a local run after `python manage.py seed_demo`.
   <img src="https://skillicons.dev/icons?i=py,django,sqlite,html,css" alt="Python, Django, SQLite, HTML, and CSS">
 </p>
 
-The portal is Python 3.12 and Django 6.1, with SQLite for local data, HTML templates, and CSS. `python-dotenv` loads local environment variables from `.env`.
+The portal is Python 3.12 and Django 6.1, with SQLite for local data, HTML templates, and CSS. `python-dotenv` loads local environment variables from `.env`. A `DATABASE_URL` can point production at PostgreSQL.
 
 ## Project structure
 
@@ -106,7 +122,7 @@ djangoschoolms/
 ├── School/                 Project settings and URL routing
 ├── student/                Portal app, models, views, templates, and admin
 │   ├── management/commands/seed_demo.py
-│   ├── static/student/css/style.css
+│   ├── static/student/css/app.css
 │   └── templates/
 └── docs/
     ├── banner.svg          Profile and README banner
@@ -138,12 +154,13 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `.env` and replace `DJANGO_SECRET_KEY` with a long random value. Keep `DJANGO_DEBUG=True` for local development. `DJANGO_ALLOWED_HOSTS` accepts a comma-separated list of hosts.
+Edit `.env` and replace `DJANGO_SECRET_KEY` with a long random value. Keep `DJANGO_DEBUG=True` for local development. `DJANGO_ALLOWED_HOSTS` accepts a comma-separated list of hosts. Leave `DATABASE_URL` empty to use SQLite locally.
 
-4. Apply migrations and start the development server.
+4. Apply migrations, load the demo school, and start the development server.
 
 ```bash
 python manage.py migrate
+python manage.py seed_demo
 python manage.py runserver
 ```
 
@@ -157,19 +174,25 @@ Load sample users and school records:
 python manage.py seed_demo
 ```
 
-The command is safe to run more than once. It creates or refreshes:
+The command is safe to run more than once. It creates or refreshes these public demo logins:
 
 | Role | Username | Password |
 | --- | --- | --- |
-| Administrator | `admin` | `SchoolAdmin123!` |
-| Student | `student` | `StudentDemo123!` |
+| Administrator | `admin.mwangaza` | `MwangazaAdmin!26` |
+| Teacher | `teacher.achieng` | `MwangazaTeach!26` |
+| Student | `student.wanjiru` | `MwangazaLearn!26` |
+| Parent | `parent.otieno` | `MwangazaHome!26` |
 
-These credentials are for local demonstration only. Change them before any shared or production deployment.
+These credentials are for demonstration only. The login page lists the same usernames.
 
 Useful URLs after seeding:
 
-- Student portal: [http://127.0.0.1:8000/student/](http://127.0.0.1:8000/student/)
-- Student sign in: [http://127.0.0.1:8000/accounts/login/](http://127.0.0.1:8000/accounts/login/)
+- Home: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+- Sign in: [http://127.0.0.1:8000/login/](http://127.0.0.1:8000/login/)
+- Student dashboard: [http://127.0.0.1:8000/student/dashboard/](http://127.0.0.1:8000/student/dashboard/)
+- Teacher portal: [http://127.0.0.1:8000/teacher/](http://127.0.0.1:8000/teacher/)
+- Parent portal: [http://127.0.0.1:8000/parent/](http://127.0.0.1:8000/parent/)
+- Staff dashboard: [http://127.0.0.1:8000/staff/](http://127.0.0.1:8000/staff/)
 - Administration: [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
 
 ### Checks
@@ -183,10 +206,10 @@ python manage.py test
 
 ## Roadmap
 
-- [ ] Teacher and parent roles
-- [ ] Attendance tracking
-- [ ] Downloadable report cards
-- [ ] Online fee payment records
+- [x] Teacher and parent roles
+- [x] Attendance tracking
+- [x] Downloadable report cards
+- [x] Online fee payment records
 - [ ] Email notices for announcements and fee reminders
 
 ---

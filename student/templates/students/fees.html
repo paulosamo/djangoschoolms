@@ -1,26 +1,55 @@
 {% extends "students/base.html" %}
-
-{% block title %}Fees · Django School MS{% endblock %}
-{% block heading %}Fee payment status{% endblock %}
-{% block subtitle %}Current billing summary{% endblock %}
-
+{% load school_extras %}
+{% block title %}Fees · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Fee statement{% endblock %}
+{% block subheading %}{{ student.full_name }}{% endblock %}
 {% block content %}
-{% if fee_account %}
-<div class="cards">
-    <div class="card">Total billed<strong>KES {{ fee_account.total_billed }}</strong></div>
-    <div class="card">Amount paid<strong>KES {{ fee_account.amount_paid }}</strong></div>
-    <div class="card">Balance<strong>KES {{ fee_account.balance }}</strong></div>
-    <div class="card">Status
-        <strong>
-            <span class="badge {% if fee_account.status == 'Cleared' %}ok{% else %}warn{% endif %}">{{ fee_account.status }}</span>
-        </strong>
-    </div>
-</div>
-<section class="panel">
-    <p>Last payment date: {{ fee_account.last_payment_date|date:"d M Y"|default:"No payment recorded" }}</p>
-    <p class="muted">Fee records are maintained by the school administration.</p>
-</section>
-{% else %}
-    <p class="notice">No fee account is linked to this student.</p>
-{% endif %}
+{% include "students/parent_nav.html" %}
+<article class="card">
+  <h2>Current balance</h2>
+  <div class="stat">{{ balance|kes }}</div>
+</article>
+<article class="card" style="margin-top:1rem;">
+  <h2>Invoices</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Period</th><th>Description</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Due</th></tr></thead>
+      <tbody>
+        {% for invoice in invoices %}
+          <tr>
+            <td>{{ invoice.academic_year }} Term {{ invoice.term }}</td>
+            <td>{{ invoice.description }}</td>
+            <td>{{ invoice.amount|kes }}</td>
+            <td>{{ invoice.amount_paid|kes }}</td>
+            <td>{{ invoice.balance|kes }}</td>
+            <td>{{ invoice.due_date|date:"d M Y" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">No invoices yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</article>
+<article class="card" style="margin-top:1rem;">
+  <h2>Payments</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Invoice</th><th>Method</th><th>Reference</th><th>Amount</th></tr></thead>
+      <tbody>
+        {% for payment in payments %}
+          <tr>
+            <td>{{ payment.paid_on|date:"d M Y" }}</td>
+            <td>{{ payment.invoice.description }} · Term {{ payment.invoice.term }}</td>
+            <td>{{ payment.get_method_display }}</td>
+            <td>{{ payment.reference }}</td>
+            <td>{{ payment.amount|kes }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">No payments recorded.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</article>
 {% endblock %}

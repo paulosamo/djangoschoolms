@@ -1,0 +1,39 @@
+{% extends "students/base.html" %}
+{% block title %}Teacher dashboard · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Teacher dashboard{% endblock %}
+{% block subheading %}{{ teacher }}{% endblock %}
+{% block content %}
+<div class="grid grid-3">
+  <article class="card">
+    <h3>Classes</h3>
+    <div class="stat">{{ streams|length }}</div>
+  </article>
+  <article class="card">
+    <h3>Subjects</h3>
+    <p>{% for subject in teacher.subjects.all %}{{ subject.code }} {% endfor %}</p>
+  </article>
+  <article class="card">
+    <h3>Today</h3>
+    <div class="stat">{{ today_slots|length }}</div>
+    <p class="muted">Lessons on your timetable</p>
+  </article>
+</div>
+<article class="card" style="margin-top:1rem;">
+  <h2>Your streams</h2>
+  <ul>
+    {% for stream in streams %}
+      <li>{{ stream }} · {{ stream.students.count }} students</li>
+    {% endfor %}
+  </ul>
+  <p>
+    <a class="btn" href="{% url 'teacher_results' %}">Enter results</a>
+    <a class="btn secondary" href="{% url 'teacher_attendance' %}">Take attendance</a>
+  </p>
+</article>
+<article class="card" style="margin-top:1rem;">
+  <h2>Announcements</h2>
+  {% for item in announcements %}
+    <p><strong>{{ item.title }}</strong><br><span class="muted">{{ item.body|truncatewords:24 }}</span></p>
+  {% endfor %}
+</article>
+{% endblock %}

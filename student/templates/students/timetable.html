@@ -1,34 +1,32 @@
 {% extends "students/base.html" %}
-
-{% block title %}Timetable · Django School MS{% endblock %}
-{% block heading %}Class timetable{% endblock %}
-{% block subtitle %}{% if profile %}{{ profile.class_name }}{% endif %}{% endblock %}
-
+{% block title %}Timetable · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Timetable{% endblock %}
+{% block subheading %}{{ student.stream }}{% endblock %}
 {% block content %}
-{% if profile %}
-    {% for day in grouped %}
-        <section class="panel day-block">
-            <h2>{{ day.label }}</h2>
-            <table>
-                <thead>
-                    <tr><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr>
-                </thead>
-                <tbody>
-                {% for slot in day.slots %}
-                    <tr>
-                        <td>{{ slot.start_time|time:"H:i" }} – {{ slot.end_time|time:"H:i" }}</td>
-                        <td>{{ slot.subject.name }}</td>
-                        <td>{{ slot.subject.teacher }}</td>
-                        <td>{{ slot.room }}</td>
-                    </tr>
-                {% empty %}
-                    <tr><td colspan="4" class="muted">No lessons scheduled.</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        </section>
-    {% endfor %}
-{% else %}
-    <p class="notice">No student profile is linked to this account.</p>
-{% endif %}
+{% include "students/parent_nav.html" %}
+{% for day in days %}
+  <article class="card" style="margin-bottom:1rem;">
+    <h2>{{ day.label }}</h2>
+    {% if day.slots %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Period</th><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead>
+          <tbody>
+            {% for slot in day.slots %}
+              <tr>
+                <td>{{ slot.period }}</td>
+                <td>{{ slot.start_time|time:"H:i" }}–{{ slot.end_time|time:"H:i" }}</td>
+                <td>{{ slot.subject.name }}</td>
+                <td>{{ slot.teacher }}</td>
+                <td>{{ slot.room }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No lessons.</p>
+    {% endif %}
+  </article>
+{% endfor %}
 {% endblock %}
