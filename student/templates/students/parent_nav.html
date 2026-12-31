@@ -1,0 +1,10 @@
+{% if parent_view %}
+<nav class="child-nav no-print">
+  <a class="btn secondary" href="{% url 'parent_dashboard' %}">All children</a>
+  <a class="btn secondary" href="{% url 'parent_child' student.id %}">Overview</a>
+  <a class="btn secondary" href="{% url 'parent_results' student.id %}">Results</a>
+  <a class="btn secondary" href="{% url 'parent_fees' student.id %}">Fees</a>
+  <a class="btn secondary" href="{% url 'parent_attendance' student.id %}">Attendance</a>
+  <a class="btn secondary" href="{% url 'parent_timetable' student.id %}">Timetable</a>
+</nav>
+{% endif %}

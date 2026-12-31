@@ -2,48 +2,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Django School MS{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'student/css/style.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ SCHOOL_NAME }}{% endblock %}</title>
+  <link rel="icon" href="{% static 'student/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'student/css/app.css' %}">
 </head>
 <body>
-    {% if user.is_authenticated %}
-    <div class="shell">
-        <aside class="sidebar">
-            <div class="brand">
-                Django School MS
-                <span>Student portal</span>
-            </div>
-            <nav class="nav">
-                <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
-                <a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Profile</a>
-                <a href="{% url 'timetable' %}" class="{% if request.resolver_match.url_name == 'timetable' %}active{% endif %}">Timetable</a>
-                <a href="{% url 'subjects' %}" class="{% if request.resolver_match.url_name == 'subjects' %}active{% endif %}">Subjects</a>
-                <a href="{% url 'results' %}" class="{% if request.resolver_match.url_name == 'results' %}active{% endif %}">Results</a>
-                <a href="{% url 'fees' %}" class="{% if request.resolver_match.url_name == 'fees' %}active{% endif %}">Fees</a>
-                <a href="{% url 'announcements' %}" class="{% if request.resolver_match.url_name == 'announcements' %}active{% endif %}">Announcements</a>
-                {% if user.is_staff %}
-                <a href="{% url 'admin:index' %}">Admin</a>
-                {% endif %}
-            </nav>
-        </aside>
-        <main class="main">
-            <div class="topbar">
-                <div>
-                    <h1>{% block heading %}{% endblock %}</h1>
-                    <div class="muted">{% block subtitle %}{% endblock %}</div>
-                </div>
-                <form method="post" action="{% url 'logout' %}">
-                    {% csrf_token %}
-                    <button type="submit">Sign out</button>
-                </form>
-            </div>
-            {% block content %}{% endblock %}
-        </main>
+  {% block body %}
+  <div class="shell">
+    <aside class="sidebar" data-sidebar>
+      <a class="brand" href="{% url 'landing' %}">
+        <span class="brand-mark">M</span>
+        <span>
+          <strong>{{ SCHOOL_NAME }}</strong>
+          <small>{{ SCHOOL_MOTTO }}</small>
+        </span>
+      </a>
+      <nav class="nav">
+        {% if user_role == "student" %}
+          <div class="nav-section">Student</div>
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+          <a href="{% url 'profile' %}">Profile</a>
+          <a href="{% url 'subjects' %}">Subjects</a>
+          <a href="{% url 'timetable' %}">Timetable</a>
+          <a href="{% url 'results' %}">Results</a>
+          <a href="{% url 'fees' %}">Fees</a>
+          <a href="{% url 'attendance' %}">Attendance</a>
+          <a href="{% url 'announcements' %}">Announcements</a>
+        {% elif user_role == "teacher" %}
+          <div class="nav-section">Teacher</div>
+          <a href="{% url 'teacher_dashboard' %}">Dashboard</a>
+          <a href="{% url 'teacher_results' %}">Enter results</a>
+          <a href="{% url 'teacher_attendance' %}">Attendance</a>
+        {% elif user_role == "parent" %}
+          <div class="nav-section">Parent</div>
+          <a href="{% url 'parent_dashboard' %}">My children</a>
+        {% elif user_role == "admin" %}
+          <div class="nav-section">Staff</div>
+          <a href="{% url 'staff_dashboard' %}">Staff dashboard</a>
+          <a href="{% url 'admin:index' %}">Django admin</a>
+        {% endif %}
+        {% if user.is_authenticated %}
+          <div class="nav-section">Account</div>
+          <a href="{% url 'password_change' %}">Change password</a>
+          <form method="post" action="{% url 'logout' %}" class="no-print">
+            {% csrf_token %}
+            <button type="submit" class="btn secondary" style="width:100%;margin-top:0.4rem;">Log out</button>
+          </form>
+        {% endif %}
+      </nav>
+      <div class="sidebar-foot">{{ SCHOOL_LOCATION }}</div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <button class="menu-btn no-print" type="button" data-menu>Menu</button>
+        <div>
+          <strong>{% block heading %}{{ SCHOOL_NAME }}{% endblock %}</strong>
+          <div class="muted">{% block subheading %}School portal{% endblock %}</div>
+        </div>
+        <div class="muted">
+          {% if user.is_authenticated %}
+            {{ user.get_full_name|default:user.username }}
+          {% endif %}
+        </div>
+      </header>
+      <main class="page">
+        {% if messages %}
+          <ul class="messages">
+            {% for message in messages %}
+              <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
     </div>
-    {% else %}
-        {% block public %}{% endblock %}
-    {% endif %}
+  </div>
+  {% endblock %}
+  <script src="{% static 'student/js/app.js' %}"></script>
 </body>
 </html>

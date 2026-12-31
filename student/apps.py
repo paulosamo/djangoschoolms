@@ -2,4 +2,8 @@ from django.apps import AppConfig
 
 
 class StudentConfig(AppConfig):
-    name = 'student'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "student"
+
+    def ready(self):
+        from student import signals  # noqa: F401

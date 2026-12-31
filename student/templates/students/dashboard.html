@@ -1,33 +1,92 @@
 {% extends "students/base.html" %}
-
-{% block title %}Dashboard · Django School MS{% endblock %}
+{% load school_extras %}
+{% block title %}Dashboard · {{ SCHOOL_NAME }}{% endblock %}
 {% block heading %}Dashboard{% endblock %}
-{% block subtitle %}
-    {% if profile %}{{ profile.full_name }} · {{ profile.class_name }}{% else %}Signed in as {{ user.username }}{% endif %}
-{% endblock %}
-
+{% block subheading %}{{ student.full_name }} · {{ student.stream }}{% endblock %}
 {% block content %}
-{% if not profile %}
-    <p class="notice">No student profile is linked to this account. Ask an administrator to attach one, or sign in with the demo student account.</p>
-{% else %}
-    <div class="cards">
-        <div class="card">Admission number<strong>{{ profile.admission_number }}</strong></div>
-        <div class="card">Registered subjects<strong>{{ subject_count }}</strong></div>
-        <div class="card">Published results<strong>{{ result_count }}</strong></div>
-        <div class="card">Fee status
-            <strong>
-                {% if profile.fee_account %}{{ profile.fee_account.status }}{% else %}Not set{% endif %}
-            </strong>
-        </div>
-    </div>
-    <section class="panel">
-        <h2>Latest announcements</h2>
-        {% for item in announcements %}
-            <p><strong>{{ item.title }}</strong><br><span class="muted">{{ item.body }}</span></p>
-        {% empty %}
-            <p class="muted">No announcements yet.</p>
-        {% endfor %}
-        <p><a href="{% url 'announcements' %}">View all announcements</a></p>
-    </section>
-{% endif %}
+{% include "students/parent_nav.html" %}
+<div class="grid grid-4">
+  <article class="card">
+    <h3>Fee balance</h3>
+    <div class="stat">{{ fee_balance|kes }}</div>
+    <p class="muted">Outstanding across all invoices</p>
+  </article>
+  <article class="card">
+    <h3>Attendance</h3>
+    <div class="stat">{% if attendance_rate is not None %}{{ attendance_rate }}%{% else %}—{% endif %}</div>
+    <p class="muted">Present or late</p>
+  </article>
+  <article class="card">
+    <h3>Latest average</h3>
+    <div class="stat">{% if latest_summary.average %}{{ latest_summary.average }}{% else %}—{% endif %}</div>
+    <p class="muted">{% if latest_exam %}{{ latest_exam.name }} · {{ latest_summary.mean_grade }}{% else %}No results yet{% endif %}</p>
+  </article>
+  <article class="card">
+    <h3>Current term</h3>
+    <div class="stat">{{ period }}</div>
+    <p class="muted">{{ SCHOOL_NAME }}</p>
+  </article>
+</div>
+
+<div class="grid grid-2" style="margin-top:1rem;">
+  <article class="card">
+    <h2>Today's timetable</h2>
+    {% if today_slots %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Period</th><th>Subject</th><th>Time</th><th>Room</th></tr></thead>
+          <tbody>
+            {% for slot in today_slots %}
+              <tr>
+                <td>{{ slot.period }}</td>
+                <td>{{ slot.subject.name }}</td>
+                <td>{{ slot.start_time|time:"H:i" }}–{{ slot.end_time|time:"H:i" }}</td>
+                <td>{{ slot.room }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No lessons scheduled for today.</p>
+    {% endif %}
+  </article>
+  <article class="card">
+    <h2>Latest results</h2>
+    {% if latest_results %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead>
+          <tbody>
+            {% for result in latest_results %}
+              <tr>
+                <td>{{ result.subject.name }}</td>
+                <td>{{ result.marks }}</td>
+                <td><span class="badge">{{ result.grade }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        {% if parent_view %}
+          <a href="{% url 'parent_results' student.id %}">View all results</a>
+        {% else %}
+          <a href="{% url 'results' %}">View all results</a>
+        {% endif %}
+      </p>
+    {% else %}
+      <p class="muted">Results will appear here once teachers enter them.</p>
+    {% endif %}
+  </article>
+</div>
+
+<article class="card" style="margin-top:1rem;">
+  <h2>Announcements</h2>
+  {% for item in announcements %}
+    <p><a href="{% url 'announcement_detail' item.pk %}"><strong>{{ item.title }}</strong></a><br><span class="muted">{{ item.published_at|date:"d M Y" }}</span></p>
+  {% empty %}
+    <p class="muted">No announcements right now.</p>
+  {% endfor %}
+</article>
 {% endblock %}

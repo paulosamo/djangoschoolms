@@ -1,0 +1,42 @@
+{% extends "students/base.html" %}
+{% block title %}{{ SCHOOL_NAME }} · {{ SCHOOL_MOTTO }}{% endblock %}
+{% block body %}
+<div class="hero">
+  <div class="hero-nav">
+    <a class="brand" href="{% url 'landing' %}" style="color:inherit;">
+      <span class="brand-mark">M</span>
+      <span>
+        <strong>{{ SCHOOL_NAME }}</strong>
+        <small>{{ SCHOOL_LOCATION }}</small>
+      </span>
+    </a>
+    <div>
+      {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'post_login' %}">Open portal</a>
+      {% else %}
+        <a class="btn" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-body">
+    <div>
+      <p class="badge">Kenyan secondary school portal</p>
+      <h1>{{ SCHOOL_MOTTO }}</h1>
+      <p class="lede">A complete school management system for students, teachers, parents and the administration of {{ SCHOOL_NAME }}. Track classes, results, fees, attendance and announcements in one place.</p>
+      <p>
+        <a class="btn" href="{% url 'login' %}">Enter the portal</a>
+        <a class="btn secondary" href="{% url 'index' %}">Student index</a>
+      </p>
+    </div>
+    <div class="hero-panel">
+      <h2>What you can do</h2>
+      <ul class="feature-list">
+        <li>Students view timetable, results, fees and attendance</li>
+        <li>Teachers enter marks and daily attendance</li>
+        <li>Parents follow their children's progress</li>
+        <li>Staff monitor enrolment, fees and announcements</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

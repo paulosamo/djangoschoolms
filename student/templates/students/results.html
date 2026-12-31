@@ -1,27 +1,54 @@
 {% extends "students/base.html" %}
-
-{% block title %}Results · Django School MS{% endblock %}
+{% block title %}Results · {{ SCHOOL_NAME }}{% endblock %}
 {% block heading %}Examination results{% endblock %}
-{% block subtitle %}Published scores for the current term{% endblock %}
-
+{% block subheading %}{{ student.full_name }}{% endblock %}
 {% block content %}
-<section class="panel">
-    <table>
-        <thead>
-            <tr><th>Term</th><th>Subject</th><th>Score</th><th>Grade</th></tr>
-        </thead>
+{% include "students/parent_nav.html" %}
+<article class="card no-print">
+  <form method="get" class="filters">
+    <div class="field">
+      <label for="{{ form.academic_year.id_for_label }}">Year</label>
+      {{ form.academic_year }}
+    </div>
+    <div class="field">
+      <label for="{{ form.term.id_for_label }}">Term</label>
+      {{ form.term }}
+    </div>
+    <button type="submit">Filter</button>
+    {% if not parent_view %}
+      <a class="btn secondary" href="{% url 'report_card' %}">Printable report card</a>
+    {% endif %}
+  </form>
+</article>
+
+<article class="card" style="margin-top:1rem;">
+  <h2>Overall</h2>
+  <p>Average: <strong>{% if summary.average %}{{ summary.average }}{% else %}—{% endif %}</strong>
+     · Mean grade: <strong>{{ summary.mean_grade|default:"—" }}</strong>
+     · Subjects counted: {{ summary.count }}</p>
+</article>
+
+{% for block in exams %}
+  <article class="card" style="margin-top:1rem;">
+    <h2>{{ block.exam.name }}</h2>
+    <p class="muted">{{ block.exam.academic_year }} Term {{ block.exam.term }} · Average {{ block.summary.average }} · {{ block.summary.mean_grade }}</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subject</th><th>Marks</th><th>Grade</th><th>Remarks</th></tr></thead>
         <tbody>
-        {% for result in exam_results %}
+          {% for result in block.results %}
             <tr>
-                <td>{{ result.term }}</td>
-                <td>{{ result.subject.name }}</td>
-                <td>{{ result.score }}</td>
-                <td><span class="badge">{{ result.grade }}</span></td>
+              <td>{{ result.subject.name }}</td>
+              <td>{{ result.marks }}</td>
+              <td>{{ result.grade }}</td>
+              <td>{{ result.remarks }}</td>
             </tr>
-        {% empty %}
-            <tr><td colspan="4" class="muted">No results published yet.</td></tr>
-        {% endfor %}
+          {% endfor %}
         </tbody>
-    </table>
-</section>
+      </table>
+    </div>
+  </article>
+{% empty %}
+  <article class="card" style="margin-top:1rem;"><p class="muted">No results match this filter.</p></article>
+{% endfor %}
 {% endblock %}

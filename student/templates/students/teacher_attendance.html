@@ -1,0 +1,43 @@
+{% extends "students/base.html" %}
+{% block title %}Attendance · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Take attendance{% endblock %}
+{% block subheading %}Mark your class for the day{% endblock %}
+{% block content %}
+<article class="card">
+  <form method="get" class="filters">
+    <div class="field"><label>Class</label>{{ form.stream }}</div>
+    <div class="field"><label>Date</label>{{ form.date }}</div>
+    <button type="submit">Load class</button>
+  </form>
+</article>
+{% if selected %}
+  <article class="card" style="margin-top:1rem;">
+    <h2>{{ selected.stream }} · {{ selected.date|date:"d M Y" }}</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="stream" value="{{ selected.stream.id }}">
+      <input type="hidden" name="date" value="{{ selected.date|date:'Y-m-d' }}">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for student in students %}
+              <tr>
+                <td>{{ student.full_name }}</td>
+                <td>
+                  <select name="status_{{ student.id }}">
+                    {% for value, label in status_choices %}
+                      <option value="{{ value }}" {% if student.existing_attendance.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p><button type="submit" name="save_attendance" value="1">Save attendance</button></p>
+    </form>
+  </article>
+{% endif %}
+{% endblock %}

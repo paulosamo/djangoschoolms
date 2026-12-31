@@ -1,17 +1,16 @@
 {% extends "students/base.html" %}
-
-{% block title %}Announcements · Django School MS{% endblock %}
+{% block title %}Announcements · {{ SCHOOL_NAME }}{% endblock %}
 {% block heading %}Announcements{% endblock %}
-{% block subtitle %}Notices from the school administration{% endblock %}
-
+{% block subheading %}School and class notices{% endblock %}
 {% block content %}
 {% for item in announcements %}
-    <section class="panel day-block">
-        <h2>{{ item.title }}</h2>
-        <p class="muted">{{ item.published_at|date:"d M Y, H:i" }} · {{ item.audience }}</p>
-        <p>{{ item.body }}</p>
-    </section>
+  <article class="card" style="margin-bottom:1rem;">
+    <span class="badge">{% if item.audience == "all" %}Whole school{% else %}{{ item.stream }}{% endif %}</span>
+    <h2><a href="{% url 'announcement_detail' item.pk %}">{{ item.title }}</a></h2>
+    <p>{{ item.body|truncatewords:40 }}</p>
+    <p class="muted">{{ item.published_at|date:"d M Y H:i" }}</p>
+  </article>
 {% empty %}
-    <p class="notice">No announcements have been published.</p>
+  <article class="card"><p class="muted">No announcements.</p></article>
 {% endfor %}
 {% endblock %}

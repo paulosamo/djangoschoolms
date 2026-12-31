@@ -1,19 +1,11 @@
 {% extends "students/base.html" %}
-
-{% block title %}Student Portal · Django School MS{% endblock %}
-
-{% block public %}
-<section class="hero">
-    <p class="muted">Django School Management System</p>
-    <h1>Welcome to the Student Portal</h1>
-    <p>Sign in to view your profile, timetable, registered subjects, examination results, fee status, and school announcements.</p>
-    <div class="actions">
-        {% if user.is_authenticated %}
-            <a class="button" href="{% url 'dashboard' %}">Open dashboard</a>
-        {% else %}
-            <a class="button" href="{% url 'login' %}">Student sign in</a>
-        {% endif %}
-        <a class="button secondary" href="{% url 'admin:index' %}">Administrator login</a>
-    </div>
+{% block title %}Student portal · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Student portal{% endblock %}
+{% block subheading %}Welcome back{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Welcome to the Student Portal</h1>
+  <p>Karibu, {{ student.full_name }}. You are in {{ student.stream }}.</p>
+  <p><a class="btn" href="{% url 'dashboard' %}">Go to dashboard</a></p>
 </section>
 {% endblock %}

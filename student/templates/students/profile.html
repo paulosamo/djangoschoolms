@@ -1,23 +1,19 @@
 {% extends "students/base.html" %}
-
-{% block title %}Profile · Django School MS{% endblock %}
-{% block heading %}Student profile{% endblock %}
-{% block subtitle %}Personal and admission details{% endblock %}
-
+{% block title %}Profile · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Profile{% endblock %}
+{% block subheading %}Personal details{% endblock %}
 {% block content %}
-{% if profile %}
-<section class="panel">
-    <table>
-        <tr><th>Full name</th><td>{{ profile.full_name }}</td></tr>
-        <tr><th>Admission number</th><td>{{ profile.admission_number }}</td></tr>
-        <tr><th>Class</th><td>{{ profile.class_name }}</td></tr>
-        <tr><th>Email</th><td>{{ profile.email }}</td></tr>
-        <tr><th>Phone</th><td>{{ profile.phone|default:"—" }}</td></tr>
-        <tr><th>Guardian</th><td>{{ profile.guardian_name|default:"—" }}</td></tr>
-        <tr><th>Date of birth</th><td>{{ profile.date_of_birth|date:"d M Y"|default:"—" }}</td></tr>
-    </table>
-</section>
-{% else %}
-    <p class="notice">No student profile is linked to this account.</p>
-{% endif %}
+<article class="card">
+  <h1>{{ student.full_name }}</h1>
+  <div class="grid grid-2">
+    <p><span class="muted">Admission number</span><br><strong>{{ student.admission_number }}</strong></p>
+    <p><span class="muted">Class</span><br><strong>{{ student.stream }}</strong></p>
+    <p><span class="muted">Date of birth</span><br><strong>{{ student.date_of_birth|date:"d M Y" }}</strong></p>
+    <p><span class="muted">Gender</span><br><strong>{{ student.get_gender_display }}</strong></p>
+    <p><span class="muted">Guardian</span><br><strong>{{ student.guardian_name }}</strong></p>
+    <p><span class="muted">Guardian phone</span><br><strong>{{ student.guardian_phone }}</strong></p>
+    <p><span class="muted">Address</span><br><strong>{{ student.address }}</strong></p>
+    <p><span class="muted">Admitted</span><br><strong>{{ student.admitted_on|date:"d M Y" }}</strong></p>
+  </div>
+</article>
 {% endblock %}

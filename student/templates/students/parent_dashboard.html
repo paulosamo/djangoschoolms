@@ -1,0 +1,23 @@
+{% extends "students/base.html" %}
+{% load school_extras %}
+{% block title %}Parent dashboard · {{ SCHOOL_NAME }}{% endblock %}
+{% block heading %}Parent dashboard{% endblock %}
+{% block subheading %}{{ parent }}{% endblock %}
+{% block content %}
+{% for card in cards %}
+  <article class="card" style="margin-bottom:1rem;">
+    <h2>{{ card.student.full_name }}</h2>
+    <p>{{ card.student.stream }} · {{ card.student.admission_number }}</p>
+    <p>Fee balance: <strong>{{ card.balance|kes }}</strong> · Attendance: <strong>{% if card.attendance_rate is not None %}{{ card.attendance_rate }}%{% else %}—{% endif %}</strong></p>
+    <p>
+      <a class="btn" href="{% url 'parent_child' card.student.id %}">Overview</a>
+      <a class="btn secondary" href="{% url 'parent_results' card.student.id %}">Results</a>
+      <a class="btn secondary" href="{% url 'parent_fees' card.student.id %}">Fees</a>
+      <a class="btn secondary" href="{% url 'parent_attendance' card.student.id %}">Attendance</a>
+      <a class="btn secondary" href="{% url 'parent_timetable' card.student.id %}">Timetable</a>
+    </p>
+  </article>
+{% empty %}
+  <article class="card"><p>No children are linked to this account.</p></article>
+{% endfor %}
+{% endblock %}
